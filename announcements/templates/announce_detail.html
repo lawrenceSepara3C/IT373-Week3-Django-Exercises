@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ announcement.title }}{% endblock %}
+{% block content %}
+  <div class="announcement-detail">
+    <h2>{{ announcement.title }}</h2>
+    <p><small>Posted on: {{ announcement.created_at|date:"F j, Y, g:i a" }}</small></p>
+
+    <p id="content-preview">
+      {{ announcement.content|truncatechars:100 }}
+    </p>
+
+    <p id="content-full" style="display:none;">
+      {{ announcement.content }}
+    </p>
+
+    <button id="toggle-btn">Read More</button>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("toggle-btn");
+    const preview = document.getElementById("content-preview");
+    const full = document.getElementById("content-full");
+
+    toggleBtn.addEventListener("click", () => {
+      if (full.style.display === "none") {
+        full.style.display = "block";
+        preview.style.display = "none";
+        toggleBtn.textContent = "Show Less";
+      } else {
+        full.style.display = "none";
+        preview.style.display = "block";
+        toggleBtn.textContent = "Read More";
+      }
+    });
+  </script>
+{% endblock %}
